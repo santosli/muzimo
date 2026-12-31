@@ -1,0 +1,16 @@
+node_modules/
+dist/
+tmp/
+.DS_Store
+# Characters you make stay on your machine: they are often somebody's artwork.
+# To share one on purpose: git add -f characters/<id>/character.mjs
+characters/*
+!characters/sprout/
+characters/*/reference.*
+characters/*/portrait*
+characters/*/brief/
+characters/*/sheets/
+
+# Editable takes may contain private audio and photos.
+*.chibi
+*.muzimo

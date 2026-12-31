@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muzimo"
+  short_description: "Build a talking 3D character and offline studio"
+  default_prompt: "用 $muzimo 根据这张角色图制作 Q 版 3D 形象和离线口播工作室。"

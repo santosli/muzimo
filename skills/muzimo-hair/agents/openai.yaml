@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muzimo Hair"
+  short_description: "Fit 3D hair, fringe and strand shading in Muzimo"
+  default_prompt: "用 $muzimo-hair 对照参考图调整现有角色的发束和高光，保留脸和衣服。"

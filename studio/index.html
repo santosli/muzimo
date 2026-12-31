@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob: data:; connect-src data: blob:"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>__NAME__ · Muzimo 3D 口播工作室</title>
+    <style>
+      /*__STYLE__*/
+    </style>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="lockup">
+        <span class="symbol" aria-hidden="true"></span>
+        <h1>__NAME__</h1>
+        <span class="brand">Muzimo Studio</span>
+      </div>
+      <nav aria-label="文件操作">
+        <button id="about" class="quiet square" title="使用说明和快捷键。所有处理都在本机" aria-label="使用说明">
+          <i data-i="help"></i>
+        </button>
+        <button id="loadTake" class="tool">打开项目</button>
+        <button id="saveTake" class="tool">保存项目</button>
+        <button id="import" aria-label="导入音频" class="tool">
+          <i data-i="folder"></i><span>导入音频</span>
+        </button>
+        <input id="audioFile" type="file" accept="audio/*,.m4a,.mp3,.aac,.wav,.flac,.opus" hidden />
+        <button id="record" aria-label="录音" class="tool"><i data-i="mic"></i><span>录音</span></button>
+        <button id="export" class="primary"><i data-i="export"></i>导出</button>
+      </nav>
+    </header>
+    <main>
+      <div id="work">
+        <section class="viewer" id="viewer" aria-label="3D 预览">
+          <div class="frame" id="frame">
+            <canvas
+              id="scene"
+              width="1180"
+              height="860"
+              tabindex="0"
+              aria-label="角色的三维模型。拖动旋转，滚轮缩放，按住 Shift 拖动平移。"
+            ></canvas>
+            <div id="poster">
+              <p id="loadNotice">正在准备 3D 预览…</p>
+            </div>
+            <noscript>请在启用 JavaScript 和 WebGL 2 的浏览器中打开此文件。</noscript>
+            <div class="viewtools">
+              <div class="segments float" id="shots" role="group" aria-label="景别">
+                <button data-shot="full">全身</button><button data-shot="half">半身</button
+                ><button data-shot="head">头部</button>
+              </div>
+              <div class="coord" id="coord">0°</div>
+              <div class="toolset">
+                <button id="rig" class="float" title="显示骨架与发束控制点，仅预览 · X" aria-label="骨架透视" aria-pressed="false">
+                  <i data-i="rig"></i><span>骨架</span>
+                </button>
+                <button id="spin" aria-label="自动旋转" class="float" title="自动旋转一周，持续循环">
+                  <i data-i="orbit"></i><span>自动旋转</span>
+                </button>
+                <button id="reset" class="square float" aria-label="复位镜头" title="复位镜头 · R">
+                  <i data-i="reset"></i>
+                </button>
+                <button id="focus" class="square float" aria-label="放大预览" title="放大预览 · F">
+                  <i data-i="fit"></i>
+                </button>
+              </div>
+            </div>
+            <div id="keyGuide" hidden class="float">
+              <span style="--key:#664491">躯干</span><span style="--key:#04766f">右侧</span><span style="--key:#c54b35">左侧</span><span style="--key:#ae6716">发束</span>
+            </div>
+            <div class="gestureTag" hidden id="gestureTag"></div>
+            <div id="dropHint" hidden><i data-i="folder" data-size="32"></i>松开以导入项目、音频或背景图</div>
+          </div>
+          <div class="lensbar">
+            <div class="guide">
+              <i data-i="drag" data-size="15"></i><span>拖动旋转<span class="mouse">，滚轮缩放</span></span>
+            </div>
+            <div class="directions" id="directions">
+              <button data-yaw="0">正面</button><button data-yaw="-90">左侧</button
+              ><button data-yaw="180">背面</button><button data-yaw="90">右侧</button>
+            </div>
+            <div class="zoom">
+              <button id="minus" title="缩小" aria-label="缩小"><i data-i="minus" data-size="16"></i></button>
+              <button id="scale" title="还原缩放">100%</button>
+              <button id="plus" title="放大" aria-label="放大"><i data-i="plus" data-size="16"></i></button>
+            </div>
+          </div>
+        </section>
+        <section id="player" aria-label="音频时间线">
+          <div id="currentAudio">
+            <i data-i="wave" data-size="15"></i>
+            <b id="filename"></b>
+            <div id="time"><strong id="now">00:00.0</strong><span> / </span><span id="total">00:10.3</span></div>
+            <button
+              class="pill"
+              id="tracks"
+              title="显示或收起分层动作，可拖动片段、开关各层"
+              aria-controls="score"
+              aria-expanded="true"
+            >
+              <i data-i="layers" data-size="15"></i>分层
+            </button>
+            <button class="pill" id="audition" title="切换到正面半身机位，播放当前音频">
+              <i data-i="play" data-size="14"></i><span id="playName">看表演</span>
+            </button>
+          </div>
+          <div id="transport">
+            <button id="restart" class="square quiet" aria-label="回到开头" title="回到开头">
+              <i data-i="start"></i>
+            </button>
+            <button id="toggle" class="round" aria-label="播放" title="播放或暂停 · 空格">
+              <i data-i="play" data-size="20"></i>
+            </button>
+            <div id="scrubber">
+              <canvas id="wave" width="1024" height="112" aria-hidden="true"></canvas>
+              <div id="markers"></div>
+              <input id="seek" type="range" step=".001" min="0" max="10.3" value="0" aria-label="音频进度" />
+            </div>
+            <button id="loop" class="square quiet" aria-label="循环播放" title="循环播放">
+              <i data-i="loop"></i>
+            </button>
+          </div>
+          <div id="score" aria-label="分层时间线"></div>
+        </section>
+      </div>
+      <aside>
+        <nav id="tabs" aria-label="创作工具">
+          <button data-panel="direct">编排</button>
+          <button data-panel="acting">表演</button><button data-panel="looks">换装</button><button data-panel="sets">场景</button>
+          <button data-panel="lens">镜头</button><button data-panel="voice">口播</button>
+        </nav>
+        <div class="scroll" id="scroll">
+          <section id="direct" class="panel" hidden>
+            <div class="subhead">
+              <h2>自动编排</h2>
+              <button id="undoPlan" class="link"><i data-i="undo" data-size="14"></i>撤回</button>
+            </div>
+            <label class="autoToggle"
+              >导入音频或录音后自动编排<input id="automatic" type="checkbox" checked
+            /></label>
+            <div id="reading" role="status"></div>
+            <button id="currentPhrase" title="定位到这一句的识别文字" hidden>
+              <span id="meaning"></span><b id="recognized"></b>
+            </button>
+            <div id="performanceTools">
+              <div class="directTitle"><b>表演幅度</b><button class="link" id="faceToggle"></button></div>
+              <div class="choices" id="styleOptions" role="group" aria-label="表演幅度">
+                <button data-style="soft">克制</button><button data-style="natural">自然</button
+                ><button data-style="bright">生动</button>
+              </div>
+            </div>
+            <div id="directorTools">
+              <div class="directTitle"><b>镜头调度</b><span id="lensCount"></span></div>
+              <div class="choices" id="cameraOptions" role="group" aria-label="镜头调度">
+                <button data-camera="still">固定</button><button data-camera="gentle">舒缓</button
+                ><button data-camera="story">多机位</button>
+              </div>
+              <div id="shotsEdit">
+                <div class="directTitle"><b>当前机位</b><time id="cutClock"></time></div>
+                <div id="shotForm">
+                  <select id="anglePick" aria-label="修改当前机位"></select>
+                  <button type="button" class="tool" id="splitShot">切一镜</button>
+                  <button class="square quiet" id="dropShot" aria-label="删除当前镜头" title="删除当前镜头">
+                    <i data-i="close" data-size="15"></i>
+                  </button>
+                </div>
+                <div id="editList"></div>
+              </div>
+            </div>
+            <button id="autoNow" class="tool wide">
+              <i data-i="wave" data-size="15"></i><span id="recastText">按声音编排</span>
+            </button>
+            <p id="autoHint" class="hint"></p>
+            <button class="link" id="loadCaptions"><i data-i="file" data-size="14"></i>导入字幕（.srt）</button>
+            <input hidden type="file" id="captionFile" accept=".srt,.vtt" />
+            <div id="lineReview" hidden>
+              <div class="directTitle"><b>台词与表情</b><span id="phraseCount"></span></div>
+              <div id="textRows"></div>
+            </div>
+          </section>
+          <section id="acting" class="panel">
+            <div id="detailCard">
+              <div class="subhead">
+                <h2>表演细节</h2>
+                <button id="detailReset" class="link" title="还原四项强度">复位</button>
+                <button id="detailPower" class="tiny" aria-label="表演细节开关" aria-pressed="true">已开启</button>
+              </div>
+              <div id="detailSliders"></div>
+              <details id="beatEditor" hidden>
+                <summary>调整神态<span id="beatStatus"></span></summary>
+                <div class="beatOptions">
+                  <select id="beatKind" aria-label="神态"></select>
+                  <select id="beatSide" aria-label="偏向"><option value="1">画面右侧</option><option value="-1">画面左侧</option></select>
+                </div>
+                <div class="range">
+                  <label for="beatStay">停留<output id="beatDuration"></output></label>
+                  <input type="range" id="beatStay" min="0" max="4" step=".01" />
+                </div>
+                <div class="beatOptions">
+                  <button class="tool" id="beatRemove">删除</button>
+                  <button class="tool" id="beatSet">添加</button>
+                </div>
+              </details>
+            </div>
+            <hr />
+            <div class="subhead" id="handHead">
+              <h2>手势</h2>
+              <button class="link" id="addSign" disabled><i data-i="plus" data-size="14"></i>加入时间线</button>
+            </div>
+            <div id="handActions" aria-label="预制手势"></div>
+            <div id="handTools"></div>
+            <hr />
+            <div class="subhead" id="moodHead">
+              <h2>表情</h2>
+              <button class="tiny" data-mood="auto">自动</button>
+            </div>
+            <div id="moods" aria-label="表情选择"></div>
+            <hr />
+            <div class="subhead" id="moveHead">
+              <h2>基础动作</h2>
+              <button id="insert" class="link" disabled><i data-i="plus" data-size="14"></i>加入时间线</button>
+            </div>
+            <div id="bodyActions" aria-label="全身动作"></div>
+            <div id="stepHome"></div>
+            <div id="stepTools" hidden>
+              <button id="stepPlay" aria-label="播放动作" title="播放或暂停动作">
+                <i data-i="play" data-size="16"></i>
+              </button>
+              <input id="stepSeek" aria-label="全身动作进度" type="range" min="0" max="3" step=".001" value="0" />
+              <output id="stepTime" for="stepSeek">0.00 秒</output>
+              <div id="routeModes" role="group" aria-label="走路与跑步的镜头">
+                <button data-route="follow" title="镜头跟随人物，适合口播">跟拍</button>
+                <button data-route="travel" title="从固定机位看人物往前移动">前进</button>
+              </div>
+            </div>
+            <div id="actions"></div>
+            <div id="moveTip"><p class="hint" id="actionHint">点按动作预览，选好后可加入当前时间点。</p></div>
+            <p class="hint" id="noCues">还没有动作片段。在「手势」或「全身」里选一个，点「加入时间线」。</p>
+            <div id="cueBlock" hidden>
+              <div class="subhead">
+                <h2>时间线片段</h2>
+                <button class="link" id="undo"><i data-i="undo" data-size="14"></i>撤回</button>
+              </div>
+              <div id="cueList"></div>
+            </div>
+          </section>
+          <section id="looks" class="panel" hidden>
+            <div class="subhead" id="wearHead">
+              <h2>服装</h2>
+              <span class="cap" id="wearNow"></span>
+            </div>
+            <div id="lookGrid" role="group" aria-label="选择一套服装"></div>
+            <p class="hint" id="wearHint">点服装可试穿，播放会继续。点「随时间线」恢复从上往下的渐变换装。</p>
+            <div class="segments strip" id="wearMode" role="group" aria-label="换装方式">
+              <button id="followLooks">随时间线</button>
+              <button id="pinLook">固定这套</button>
+            </div>
+            <button class="tool wide" id="wearHere"><i data-i="plus" data-size="16"></i>从这里换上</button>
+            <hr/>
+            <div class="subhead" id="wearTrackHead">
+              <h2>换装时间线</h2>
+              <button id="undoLook" class="link"><i data-i="undo" data-size="14"></i>撤回</button>
+            </div>
+            <div id="lookList"></div>
+          </section>
+          <section id="sets" class="panel" hidden>
+            <div class="subhead"><h2>布景与底色</h2></div>
+            <div id="solids"></div>
+            <button class="tool wide" id="changePhoto"><i data-i="photo"></i>本地背景图</button>
+            <input type="file" hidden accept="image/jpeg,image/png,image/webp" id="photoFile" />
+            <p class="hint">选透明或绿幕，可以把角色叠在别的视频上。</p>
+          </section>
+          <section id="lens" class="panel" hidden>
+            <div class="subhead" id="cameraHead">
+              <h2>相机</h2>
+              <button class="link" id="resetCamera">复位</button>
+            </div>
+            <div id="angles"></div>
+            <div id="viewSliders"></div>
+            <p class="hint" id="cameraTip">按住 Shift 键拖动，或双指拖动平移。双击画面回到正面。</p>
+            <hr />
+            <div class="subhead" id="ratioHead"><h2>预览画幅</h2></div>
+            <div class="segments strip" id="ratios">
+              <button data-ratio="auto">自适应</button><button data-ratio="wide">16:9</button
+              ><button data-ratio="tall">9:16</button><button data-ratio="square">1:1</button>
+            </div>
+            <hr />
+            <div class="subhead" id="stanceHead"><h2>姿势</h2></div>
+            <div class="segments strip" id="stances">
+              <button data-stance="auto">自动</button><button data-stance="stand">站立</button
+              ><button data-stance="talk">讲解</button>
+            </div>
+            <div class="settings" id="viewSettings">
+              <label
+                >光线<select id="light">
+                  <option value="auto">跟随场景</option>
+                  <option value="day">柔光</option>
+                  <option value="warm">暖光</option>
+                  <option value="cool">冷光</option>
+                  <option value="sun">日光</option>
+                </select></label
+              >
+              <label id="directorLabel">自动运镜<input type="checkbox" id="directed" /></label>
+              <label>透视镜头<input id="perspective" type="checkbox" /></label>
+              <label id="glassesLine">眼镜<input id="glasses" type="checkbox" checked /></label>
+              <label>白模 <kbd>C</kbd><input id="clay" type="checkbox" /></label>
+              <label>骨架透视 <kbd>X</kbd><input id="rigSwitch" type="checkbox" /></label>
+              <label>暂时隐藏头发 <kbd>H</kbd><input id="bare" type="checkbox" /></label>
+            </div>
+            <p class="hint" id="viewTip">骨架和隐藏头发只用于预览，导出时自动还原。白模按所选状态出图和出片。</p>
+          </section>
+          <section id="voice" class="panel" hidden>
+            <div class="subhead">
+              <h2>口播参数</h2>
+              <button class="link" id="resetVoice">还原默认值</button>
+            </div>
+            <div id="voiceSliders"></div>
+            <p class="hint">口型偏慢时，向左移到负值。调整只影响角色动作，原声不会变速。</p>
+            <hr />
+            <button class="link" id="toDirector">调整表演幅度和镜头调度</button>
+            <p class="hint">换声音用右上角的「导入音频」或「录音」。音频只在本机处理，关闭页面前请先保存项目。</p>
+            <input hidden type="file" id="projectFile" accept=".muzimo,.chibi" />
+          </section>
+        </div>
+      </aside>
+    </main>
+    <dialog id="saveDialog">
+      <div class="subhead">
+        <h2>导出</h2>
+        <button class="square quiet" data-close="saveDialog" aria-label="关闭"><i data-i="close"></i></button>
+      </div>
+      <div class="saveChoices" id="formats">
+        <button data-format="movie"><i data-i="video"></i>视频</button
+        ><button data-format="png"><i data-i="camera"></i>图片</button>
+        <button data-format="glb"><i data-i="cube"></i>模型</button
+        ><button data-format="wav"><i data-i="wave"></i>音频</button>
+      </div>
+      <div id="mediaOptions">
+        <label
+          >画幅<select id="outRatio">
+            <option value="wide">横屏 16:9</option>
+            <option value="tall">竖屏 9:16</option>
+            <option value="square">方形 1:1</option>
+            <option value="auto">按预览比例</option>
+          </select></label
+        >
+        <label
+          >清晰度<select id="quality">
+            <option value="hd">高清</option>
+            <option value="fine">超清</option>
+          </select></label
+        >
+        <label id="transparentOption">透明底图<input type="checkbox" id="cutout" /></label>
+        <label id="motionOption"
+          >画面<select id="sequence">
+            <option value="speech">整段口播 · 带原声</option>
+            <option value="spin">旋转一周 · 无声</option>
+            <option value="gesture">所选动作 · 无声</option>
+          </select></label
+        >
+        <strong class="formatReadout" id="formatReadout"></strong>
+      </div>
+      <p id="exportNote" class="hint"></p>
+      <div class="saveProgress" hidden>
+        <progress id="bar" max="1" value="0"></progress><span id="percent"></span>
+      </div>
+      <button class="primary wide" id="saveBtn"><i data-i="download"></i>保存到本机</button>
+      <button class="tool wide" id="cancelSave" hidden>取消导出</button>
+    </dialog>
+    <dialog id="analyseDialog" aria-labelledby="planStage">
+      <div class="subhead">
+        <h2 id="planStage">正在听声音</h2>
+        <span id="listenPercent"></span>
+      </div>
+      <progress id="listenProgress" value="0" max="1"></progress>
+      <p class="hint">音频留在本机。会按重音、音高和停顿安排表情、动作与机位。</p>
+      <button class="tool wide" id="skipAnalysis">跳过编排</button>
+    </dialog>
+    <dialog id="helpDialog">
+      <div class="subhead">
+        <h2>怎么用</h2>
+        <button class="square quiet" data-close="helpDialog" aria-label="关闭"><i data-i="close"></i></button>
+      </div>
+      <p>点右上角「导入音频」或「录音」，工作室会听声音的起伏和停顿，自动排好口型、表情、手势和机位。它不识别文字，哪种语言都行。想让动作跟着意思走，在「编排」里补上台词，或导入字幕。</p>
+      <p>「表演」里点一个动作可以试看，再点「加入时间线」。时间线上的片段可以左右拖动，点左侧的层名开关这一层。</p>
+      <p>「换装」点一套就能试穿。点「从这里换上」会在当前时间写入换装点，衣服从上往下渐变。</p>
+      <p>「调姿」里打开骨架，可以直接拖动画面里的手和脚，定成关键帧。</p>
+      <p>鼠标拖动旋转，滚轮缩放，按住 Shift 拖动平移。空格播放或暂停，R 复位，F 放大画面，X 骨架，C 白模，H 藏起头发。</p>
+      <p>所有处理都在这个页面里完成，不联网。项目保存为 .muzimo，包含你的音频，分享前请留意。旧版 .chibi 项目可直接打开。</p>
+      <details>
+        <summary>开源组件与许可</summary>
+        <pre id="notice"></pre>
+      </details>
+    </dialog>
+    <div id="live" hidden>
+      <i class="red"></i><span id="recTime">正在连接麦克风…</span><button class="link" id="discard">放弃</button
+      ><button class="primary" id="stopRecord"><i data-i="stop" data-size="14"></i>停止录音</button>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      /*__SCRIPT__*/
+    </script>
+  </body>
+</html>

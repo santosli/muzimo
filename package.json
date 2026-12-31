@@ -1,0 +1,27 @@
+{
+  "name": "muzimo",
+  "version": "0.1.0",
+  "description": "Muzimo offline 3D character studio and modular agent skills",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "skills": "node tools/skills.mjs",
+    "new": "node tools/new.mjs",
+    "portrait": "node tools/portrait.mjs",
+    "sheet": "node tools/sheet.mjs",
+    "check": "node tools/check.mjs",
+    "build": "node tools/build.mjs",
+    "doctor": "node tools/doctor.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.8",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright-core": "1.66.1"
+  }
+}

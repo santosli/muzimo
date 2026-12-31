@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muzimo Clothing"
+  short_description: "Tailor outfits, collars and accessories in Muzimo"
+  default_prompt: "用 $muzimo-clothing 给现有角色加一套衣服，检查领口和抬手时的袖子。"

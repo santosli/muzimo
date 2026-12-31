@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muzimo Inspection"
+  short_description: "Review character fit, motion and offline exports"
+  default_prompt: "用 $muzimo-inspection 检查现有角色和工作室，列出问题及复现方法。"
