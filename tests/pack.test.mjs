@@ -12,10 +12,10 @@ import { surface, box } from '../engine/motion/shape.mjs';
 import { makeSkull } from '../engine/figure/skull.mjs';
 import { limb, melt, moulded } from '../engine/figure/field.mjs';
 import { Color, Group } from 'three';
-import sprout from '../characters/sprout/character.mjs';
+import muzi from '../characters/muzi/character.mjs';
 
 const pack = (more = {}) => ({ id: 'a', name: 'A', hair: hairdos.bob, ...more });
-test('the example is a good pack', () => assert.deepEqual(problems(sprout), []));
+test('the example is a good pack', () => assert.deepEqual(problems(muzi), []));
 test('every ready haircut is accepted', () => { for (const [n, hair] of Object.entries(hairdos)) assert.deepEqual(problems(pack({ hair })), [], n); });
 test('a wrong setting is named, with the known ones', () => {
   const [w] = problems(pack({ eyes: { widht: 3 } }));
@@ -55,11 +55,14 @@ test('numbers far outside their range and named colours are refused', () => {
 });
 test('an empty pack gives sentences instead of crashing', () => assert.ok(problems({}).length >= 3 && problems(undefined).length >= 3));
 test('a look changes only what it mentions', () => {
-  const looks = looksOf(sprout);
-  assert.deepEqual(Object.keys(looks), ['garden', 'rain']);
-  assert.equal(looks.rain.pack.outfit.bottom.type, 'trousers');
-  assert.equal(looks.garden.pack.outfit.bottom.type, 'shorts');
-  assert.equal(looks.rain.pack.eyes.width, sprout.eyes.width);
+  const looks = looksOf(muzi);
+  assert.deepEqual(Object.keys(looks), ['host', 'cosy']);
+  assert.equal(looks.cosy.pack.outfit.bottom.weave, 'corduroy');
+  assert.equal(looks.host.pack.outfit.bottom.weave, 'twill');
+  assert.equal(looks.cosy.pack.eyes.width, muzi.eyes.width);
+  assert.equal(looks.cosy.pack.outfit.bottom.type, looks.host.pack.outfit.bottom.type);
+  assert.deepEqual(looks.cosy.pack.hair, looks.host.pack.hair);
+  assert.notEqual(looks.cosy.pack.outfit.top.color, looks.host.pack.outfit.top.color);
 });
 test('a look with another haircut drops the first one and keeps its colour', () => {
   const { a, b, c } = looksOf(pack({ hair: { ...hairdos.bun, color: '#112233' }, looks: { a: { name: 'a' }, b: { name: 'b', hair: hairdos.long }, c: { name: 'c', hair: { color: '#445566' } } } }));
@@ -69,7 +72,9 @@ test('a look with another haircut drops the first one and keeps its colour', () 
   assert.equal(c.pack.hair.color, '#445566');
 });
 test('gestures follow what the character wears', () => {
-  assert.ok(abilities(sprout).includes('glasses'));
+  for (const { pack: look } of Object.values(looksOf(muzi))) {
+    for (const key of ['glasses', 'collar', 'watch', 'pocket']) assert.ok(abilities(look).includes(key));
+  }
   assert.ok(!abilities(pack()).includes('glasses'));
   assert.ok(!abilities(pack({ outfit: { bottom: { type: 'skirt' } } })).includes('pocket'));
 });

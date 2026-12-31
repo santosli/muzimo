@@ -7,9 +7,9 @@
 //   --crop 0.1,0,0.3,0.4  shows that part of the user's own picture instead: left, top, width, height as shares.
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { launch, page, folder, loadPack, root } from './browser.mjs';
+import { launch, page, folder, loadPack, root, characterId } from './browser.mjs';
 
-const args = process.argv.slice(2), id = args.find((a) => !a.startsWith('--')), option = (n, d) => (args.includes('--' + n) ? args[args.indexOf('--' + n) + 1] : d);
+const args = process.argv.slice(2), id = characterId(args), option = (n, d) => (args.includes('--' + n) ? args[args.indexOf('--' + n) + 1] : d);
 if (!id) throw Error('Usage: npm run sheet -- <character id> [--view shape|face|hair|outfit|motion|all]');
 const known = ['--view', '--look', '--only', '--crop', '--zoom'], odd = args.filter((a, i) => a !== id && !known.includes(a) && !known.includes(args[i - 1]));
 if (odd.length) throw Error(`Not understood: ${odd.join(' ')}. Options: ${known.join(' ')}`);

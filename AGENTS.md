@@ -9,6 +9,6 @@ Choose the smallest workflow that fits the request. These files share the same e
 | Edit a garment or add a look | [Muzimo Clothing](skills/muzimo-clothing/SKILL.md) |
 | Inspect an existing project, character or exported studio | [Muzimo Inspection](skills/muzimo-inspection/SKILL.md) |
 
-For character work, keep changes in the selected pack under `characters/<id>/`. Preserve existing look IDs and part names when revising a pack. Use the supplied Sprout example for smoke tests. Keep private audio, client artwork and unpublished packs local.
+For character work, keep changes in the selected pack under `characters/<id>/`. Preserve existing look IDs and part names when revising a pack. Use the supplied Muzi example for smoke tests. Keep private audio, client artwork and unpublished packs local.
 
-For development, reusable code lives in `engine/`, browser controls in `studio/` and command line tools in `tools/`. Run `npm test` and, for runtime changes, `npm run check -- sprout` with desktop Chrome. Use the targeted sheet commands for visual changes. Report any checks that could not run. Keep the legacy project reader covered when changing the `.muzimo` codec.
+For development, reusable code lives in `engine/`, browser controls in `studio/` and command line tools in `tools/`. Run `npm test` and, for runtime changes, `npm run check -- muzi` with desktop Chrome. Use the targeted sheet commands for visual changes. Report any checks that could not run. Keep the legacy project reader covered when changing the `.muzimo` codec.

@@ -14,7 +14,7 @@
 - **导出**：MP4 视频、PNG 图片、带骨架和动画的 GLB 模型，以及能再次打开的项目文件。
 - **一个文件**：约 1.4 MB 的网页，不联网，不用装东西，可以直接发给别人。
 
-工作室本身不需要 AI，仓库里带了一个原创的例子「阿苗」，装好就能玩。
+示例角色是**木子**。打开「换装」可以在演播室的深色衬衫和咖啡馆的红色开衫之间切换。试用示例无需调用 AI。
 
 ## 装起来
 
@@ -23,10 +23,14 @@
 ```bash
 npm ci
 npm run doctor
-npm run build -- sprout
+npm run build -- muzi
 ```
 
-打开 `dist/sprout/studio.html`。
+打开 `dist/muzi/studio.html`。
+
+不带角色 ID 时，`npm run build`、`npm run sheet` 和 `npm run check` 默认使用木子。制作其他角色时传入自己的 ID。
+
+![木子换装后的咖啡馆造型](docs/wardrobe.jpg)
 
 ## 做自己的角色
 
@@ -59,7 +63,7 @@ npm run skills -- --link "$HOME/.claude/skills" muzimo muzimo-hair muzimo-clothi
 
 ![示例角色的总图](docs/sheet.jpg)
 
-上面是示例角色的总图。它是直接设计出来的，没有原图；你给了图的话，定妆图会排在旁边一起比。
+上面是木子的多角度和表情实拍。示例形象包沿用木子的[卷发控制曲线](characters/muzi/locks.mjs)，两套造型共用[翻领和包边](characters/muzi/tailoring.mjs)。给自己的角色准备定妆图后，审看页会把参考放在模型旁边。
 
 想自己动手也行，形象包就是一个文件，大部分是数字和颜色：
 
@@ -90,10 +94,10 @@ npm run check -- hero
 | `engine/` | 人物建模、骨骼动作、舞台、音频和项目格式 |
 | `studio/` | 浏览器界面、时间线、编辑和导出操作 |
 | `skills/` 与 `references/` | 三个专项入口与共用建模手册 |
-| `characters/` | 每个角色一份形象包。仓库只附带阿苗 |
+| `characters/` | 每个角色一份形象包。仓库只附带木子 |
 | `tools/` 与 `tests/` | 打包、对照、离线验证和回归测试 |
 
-`npm test` 运行单元测试。运行 `npm run check -- sprout` 会重建示例网页，并替换和清理 `dist/sprout/check/` 下的测试输出。
+`npm test` 运行单元测试。运行 `npm run check -- muzi` 会重建示例网页，并替换和清理 `dist/muzi/check/` 下的测试输出。
 
 ## 做不了什么
 

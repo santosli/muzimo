@@ -5,7 +5,9 @@ tmp/
 # Characters you make stay on your machine: they are often somebody's artwork.
 # To share one on purpose: git add -f characters/<id>/character.mjs
 characters/*
-!characters/sprout/
+!characters/muzi/
+characters/muzi/*
+!characters/muzi/*.mjs
 characters/*/reference.*
 characters/*/portrait*
 characters/*/brief/

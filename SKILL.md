@@ -70,7 +70,7 @@ npm run new -- <id> --name 名字 --image 图片路径
 
 打开图，用文字列出来，后面每一关都拿它对：
 
-- **最显眼的三样**（例：头顶的小苗、薄荷绿短发、圆框眼镜）
+- **最显眼的三样**（例：偏分的深棕卷发、紫色眼睛、圆框眼镜）
 - 脸型、眼睛的形状和颜色（上下是不是两种颜色）、眉毛、腮红、有没有眼镜
 - 发型：最像 `references/hairdos.jpg` 里的哪一个，刘海怎么分，长到哪里，有没有挑染或渐变
 - 衣服：领子、袖子、裤子还是裙子、鞋，各是什么颜色
@@ -125,7 +125,7 @@ npm run portrait -- <id>
 - `--only 1` 只画第 1 格，画得很大。「体型」和「头发」的前四格会把定妆图、现在的样子、叠轮廓三张并排，最适合一点点贴近。
 - `--crop` 换成和**用户的原图**比，并且只放大其中一块，四个数是占整张图的比例。想确认定妆图有没有丢掉原图的神态，或者没有定妆图的时候用。例：`--crop 0.3,0.05,0.4,0.3`。
 - 字段怎么写：[references/pack.md](references/pack.md)。发型：[references/hair.md](references/hair.md)。发饰、尾巴、围裙这类：[references/parts.md](references/parts.md)。
-- 完整的例子：[characters/sprout/character.mjs](characters/sprout/character.mjs)。
+- 完整示例见[木子形象包](characters/muzi/character.mjs)。可以试跑 `npm run sheet -- muzi --view outfit --look cosy`，查看红色开衫。创建其他角色时用新 ID，保留木子示例。
 - `character.mjs` 就是普通的 JavaScript。很多重复的东西（一圈发饰、一排流苏、几十缕小辫）用循环生成，不要一个个手写。
 
 一关来回改了四五轮还不对，停下来把图给用户看，说清卡在哪，不要闷头继续调。用户不在就先记下来，往后做，交付时说明。

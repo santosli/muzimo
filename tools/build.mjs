@@ -2,9 +2,9 @@
 // double click, needs no server and never goes online.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { bundle, loadPack, root } from './browser.mjs';
+import { bundle, loadPack, root, characterId } from './browser.mjs';
 
-const args = process.argv.slice(2), id = args.find((a) => !a.startsWith('--'));
+const args = process.argv.slice(2), id = characterId(args);
 if (!id) throw Error('Usage: npm run build -- <character id>');
 const pack = await loadPack(id), { problems } = await import('../engine/figure/pack.mjs'), wrong = problems(pack);
 if (wrong.length) { console.error(wrong.map((w) => '  pack: ' + w).join('\n')); process.exit(1); }

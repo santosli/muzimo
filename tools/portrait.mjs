@@ -30,7 +30,7 @@ if (args.includes('--ruler')) {
   mkdirSync(sheets, { recursive: true });
   const browser = await launch();
   try {
-    const p = await page(browser, `import { places, size } from './engine/stage/template.mjs'; globalThis.measure = async () => ({ at: await places(), size });`, 'sprout');
+    const p = await page(browser, `import { places, size } from './engine/stage/template.mjs'; globalThis.measure = async () => ({ at: await places(), size });`);
     const { at, size } = await p.evaluate(() => globalThis.measure()), [W, H] = size.head, [fx, chin, floor, unit] = at.front[0];
     // name, file, width it was made for, part to show, zoom, zero, pixels a unit, axis across, its sign, what height counts from
     const cuts = [
@@ -109,7 +109,7 @@ const briefs = path.join(dir, 'brief');
 mkdirSync(briefs, { recursive: true });
 const browser = await launch();
 try {
-  const p = await page(browser, `import { template } from './engine/stage/template.mjs'; globalThis.make = template;`, 'sprout');
+  const p = await page(browser, `import { template } from './engine/stage/template.mjs'; globalThis.make = template;`);
   for (const job of jobs) {
     const [kind, , images] = job, file = path.join(briefs, kind + '-body.png');
     writeFileSync(file, Buffer.from((await p.evaluate((k) => globalThis.make(k), kind)).split(',')[1], 'base64'));

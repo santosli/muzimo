@@ -6,7 +6,8 @@ import { homedir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-import { root, folder } from './paths.mjs';
+import { root, folder, exampleId } from './paths.mjs';
+export { characterId } from './paths.mjs';
 export { root, folder };
 export function findBrowser() {
   const list = [process.env.MUZIMO_CHROME || process.env.CHIBI_CHROME];
@@ -39,7 +40,7 @@ export async function bundle(code, id, options = {}) {
   const result = await build({ stdin: { contents: code, resolveDir: root }, bundle: true, format: 'iife', platform: 'browser', target: 'es2022', write: false, logLevel: 'silent', plugins: [packPlugin(id)], ...options });
   return result;
 }
-export async function page(browser, code, id) {
+export async function page(browser, code, id = exampleId) {
   const { outputFiles } = await bundle(code, id);
   const p = await browser.newPage();
   await p.context().setOffline(true);

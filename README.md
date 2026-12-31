@@ -13,12 +13,16 @@ Use Node.js 20 or newer and a desktop Chrome installation. From the root of this
 ```sh
 npm ci
 npm run doctor
-npm run build -- sprout
+npm run build -- muzi
 ```
 
-Open **`dist/sprout/studio.html`**. The interface is in Chinese. Select **导入音频** to load audio, **录音** to record, **编排** to edit the performance and **保存项目** to save an editable take. The included character needs no image service. Use `MUZIMO_CHROME` for a nonstandard browser path.
+Open **`dist/muzi/studio.html`**. The interface is in Chinese. Select **导入音频** to load audio, **录音** to record, **编排** to edit the performance and **保存项目** to save an editable take. The example is **Muzi (木子)**. Try the studio overshirt and the red café cardigan under **换装**. Both use the same fitted [hair guides](characters/muzi/locks.mjs) and [tailoring tools](characters/muzi/tailoring.mjs). The example needs no image service. Use `MUZIMO_CHROME` for a nonstandard browser path.
 
 The studio uses the timing and dynamics of speech for lip motion, gestures and camera cuts. Adding Chinese captions enables phrase-based cues. You can also change outfits, pose limbs, set a background and export PNG, audio, GLB or video. Video encoding requires a supported browser with WebCodecs.
+
+With no character ID, `npm run build`, `npm run sheet` and `npm run check` use Muzi. Pass your own ID to work on another pack.
+
+![Muzi wearing the café cardigan in the wardrobe panel](docs/wardrobe.jpg)
 
 ## Give your agent one task
 
@@ -52,7 +56,7 @@ npm run portrait -- hero --brief
 
 Edit [the character pack](references/pack.md) under `characters/hero/`. Compare the shape, face, hair, outfit and motion against the approved reference. Use `npm run sheet -- hero --view hair` for a focused sheet and `npm run check -- hero` to build and exercise the studio. Review any visual warnings separately.
 
-![Example angles, expressions and motion](docs/sheet.jpg)
+![Muzi in four views, speaking, blinking and waving](docs/sheet.jpg)
 
 Muzimo targets chibi humanoids. A single view leaves the back and depth open to interpretation. Use [custom parts](references/parts.md) for distinctive props. The hairstyle recipes use Muzimo head coordinates. Garments use authored motion and fitting parameters.
 
@@ -68,11 +72,11 @@ Muzimo targets chibi humanoids. A single view leaves the back and depth open to 
 | --- | --- |
 | `engine/` | Figure construction, motion, stage, media and project codec |
 | `studio/` | Browser interface, timeline and editor controls |
-| `characters/` | One pack per character. Only the original Sprout example ships here |
+| `characters/` | One pack per character. Only the original Muzi example ships here |
 | `skills/` · `references/` | Focused agent instructions and shared modelling guides |
 | `tools/` · `tests/` | Build, comparison sheets, offline inspection and regression tests |
 
-Run `npm test` for unit tests and `npm run check -- sprout` for browser checks. The latter rebuilds the example and replaces its previous check outputs under `dist/sprout/check/`.
+Run `npm test` for unit tests and `npm run check -- muzi` for browser checks. The latter rebuilds the example and replaces its previous check outputs under `dist/muzi/check/`.
 
 ## License
 

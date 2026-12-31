@@ -150,8 +150,8 @@
 
 ```js
 looks: {
-  daily: { name: '日常', label: '日常' },
-  rain: { name: '雨天外套', label: '雨衣', outfit: { top: { color: '#4d93bd', length: 62 } } },
+  host: { name: '演播室', label: '演播室' },
+  cosy: { name: '咖啡馆', label: '咖啡馆', outfit: { top: { color: '#882f34', weave: 'marled' } } },
 }
 ```
 

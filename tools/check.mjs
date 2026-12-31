@@ -5,10 +5,10 @@ import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import validator from 'gltf-validator';
-import { launch, page, loadPack, root } from './browser.mjs';
+import { launch, page, loadPack, root, characterId } from './browser.mjs';
 import { problems, looksOf } from '../engine/figure/pack.mjs';
 
-const id = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const id = characterId(process.argv.slice(2));
 if (!id) throw Error('Usage: npm run check -- <character id>');
 let failed = 0, doubts = 0;
 // The sections run side by side, so each keeps its lines until it is done.

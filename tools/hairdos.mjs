@@ -5,7 +5,7 @@ import { launch, page, root } from './browser.mjs';
 
 const browser = await launch();
 try {
-  const p = await page(browser, `import { gallery, swatches } from './engine/stage/gallery.mjs'; globalThis.make = { hairdos: () => gallery(), weaves: swatches };`, 'sprout');
+  const p = await page(browser, `import { gallery, swatches } from './engine/stage/gallery.mjs'; globalThis.make = { hairdos: () => gallery(), weaves: swatches };`);
   for (const name of ['hairdos', 'weaves']) {
     writeFileSync(path.join(root, `references/${name}.jpg`), Buffer.from((await p.evaluate((n) => globalThis.make[n](), name)).split(',')[1], 'base64'));
     console.log(`references/${name}.jpg`);
