@@ -16,3 +16,6 @@ characters/*/sheets/
 # Editable takes may contain private audio and photos.
 *.chibi
 *.muzimo
+
+.muzimo-local/
+!characters/muzi/hair-light.bin

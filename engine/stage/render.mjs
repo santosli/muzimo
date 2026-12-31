@@ -1,5 +1,6 @@
 // One transparent canvas with the figure in it. The stage paints everything
 // behind. The same call draws the live preview, a still and a film frame.
+import { portraitEngine, studioLight } from '../groom/portrait-engine.mjs';
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { DEG, clamp, vec, mat, sin, cos } from '../motion/shape.mjs';
@@ -18,6 +19,7 @@ const lights = {
   cool: [0xfff3ef, 0xcfdbff, 0xb0c7ff, 1.92, 0.83, 0.23],
   sun: [0xffe3c0, 0xdce8ff, 0xfff8e8, 2.02, 0.95, 0.25],
 };
+const groomLights = { day: [1.14, 1.22, 0.286], warm: [1.34, 1.05, 0.307], cool: [1.13, 1.1, 0.273], sun: [1.19, 1.28, 0.3] };
 export const presets = {
   full: { height: 1120, y: 498, x: -3 },
   half: { height: 705, y: 665, x: -4 },
@@ -43,9 +45,11 @@ export function* studioSteps(canvas, { looks, first }) {
     return light;
   };
   const key = add(-4.9, 5.5, 5.6, 0xfff4f1, 1.94), bounce = add(5.8, 1.8, 5, 0xe6ebff, 0.39), rim = add(3.8, 3.6, -5, 0xffebdf, 1.02);
-  add(-5, 4.65, -3.75, 0xffe0c0, 1.6);
+  const edge = add(-5, 4.65, -3.75, 0xffe0c0, 1.6);
   const fill = new T.HemisphereLight(0xfff9f3, 0xffe7dc, 0.91);
   world.add(fill);
+  let active;
+  const daylight = studioLight();
   yield;
 
   // Every look is a whole figure on the same skeleton, built when it is first
@@ -66,7 +70,8 @@ export function* studioSteps(canvas, { looks, first }) {
       if (o.material.userData.fill) fills.add(o.material.userData.fill);
       if (o.material.live) fills.add(o.material.live.fill), rims.add(o.material.live);
     });
-    const figure = { id, model, skins, fills, rims, clay: false };
+    const lighting = model.hair.v15 && portraitEngine(renderer, world, model, { key, bounce, rim, edge, fill });
+    const figure = { id, lighting, model, skins, fills, rims, clay: false };
     model.root.visible = false;
     world.add(model.root);
     figures.set(id, figure);
@@ -112,21 +117,29 @@ export function* studioSteps(canvas, { looks, first }) {
     if (canvas.width !== w || canvas.height !== h) renderer.setSize(w, h, false);
     aim(view, w, h);
     const look = lights[view.light] || lights.day;
-    key.color.setHex(look[0]);
-    bounce.color.setHex(look[1]);
-    rim.color.setHex(look[2]);
-    key.intensity = look[3];
-    fill.intensity = look[4];
-    world.environmentIntensity = look[5];
     wasClay = Boolean(view.clay);
     if (pier) pier.plate.visible = false;
     let scenery = Boolean(view.pier);
     const draw = (id) => {
-      const { model, fills, rims } = wear(id ?? first);
+      active?.reset();
+      const { model, fills, rims, lighting } = wear(id ?? first);
+      active = lighting || null;
+      edge.color.setHex(active ? 0xffd39e : 0xffe0c0);
+      edge.intensity = active ? 2.46 : 1.6;
+      bounce.intensity = active ? 0.388 : 0.39;
+      key.color.setHex(look[0]);
+      bounce.color.setHex(look[1]);
+      rim.color.setHex(look[2]);
+      const powers = groomLights[view.light] ?? groomLights.day;
+      key.intensity = active ? powers[0] * 1.7 : look[3];
+      fill.intensity = active ? powers[1] * 0.746 : look[4];
+      world.environmentIntensity = active ? powers[2] * 0.843 : look[5];
+      active?.set(!view.clay && (view.studioLight ?? daylight));
       for (const f of fills) f.value = clamp(view.faceFill ?? defaultFaceFill);
       model.hair.group.visible = view.hair !== false;
       model.face.glasses.visible = view.glasses !== false;
       model.update(p, view);
+      active?.capture(p);
       // Their shadow on the face goes with the glasses, also when pushed up.
       for (const r of rims) r.specs.value.set(view.glasses === false ? 0 : r.cast, model.face.glasses.position.y);
       if (scenery) {

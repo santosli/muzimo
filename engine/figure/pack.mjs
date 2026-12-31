@@ -22,7 +22,7 @@ export function looksOf(pack) {
     // Another haircut replaces the first one. Only its colours carry over.
     if (change.hair?.locks) {
       const { color, tip, middle, shadow, fade, gloss, streak, shade, soft, crease, finish, strands, loose, silk } = pack.hair ?? {};
-      whole.hair = Object.fromEntries(Object.entries({ color, tip, middle, shadow, fade, gloss, streak, shade, soft, crease, finish, strands, loose, silk, ...change.hair }).filter(([, v]) => v !== undefined));
+      whole.hair = Object.fromEntries(Object.entries({ color, tip, middle, shadow, fade, gloss, streak, shade, soft, crease, finish: finish === 'v15' ? 'combed' : finish, strands, loose, silk, ...change.hair }).filter(([, v]) => v !== undefined));
     }
     whole.parts = (kit) => [pack.parts?.(kit), parts?.(kit)].flat();
     return [id, { name, label, tint: tint ?? whole.outfit?.top?.color ?? '#6b6f86', pack: whole }];
@@ -44,7 +44,7 @@ const known = {
   ...Object.fromEntries(Object.entries(outfitDefaults).map(([k, v]) => ['outfit.' + k, [...Object.keys(v), ...({ top: ['zip'], bottom: ['frill'] }[k] ?? [])]])),
 };
 const choices = {
-  'hair.finish': ['vinyl', 'combed'],
+  'hair.finish': ['vinyl', 'combed', 'v15'],
   'skin.finish': ['smooth', 'fine'],
   'brows.finish': ['solid', 'combed'],
   'eyes.iris.finish': ['silk', 'glass'],
@@ -117,12 +117,13 @@ export function problems(pack) {
       const v = at(p, path)?.[k];
       if (v !== undefined && v !== null && !(number(v) && v >= lo && v <= hi)) out.push(`${where}${path}.${k} is ${v}. It has to be a number from ${lo} to ${hi}.`);
     }
+    if (p.hair?.finish === 'v15' && (p.hair.locks || p.hair.bun)) out.push(where + 'v15 is a fitted haircut. Remove locks and bun or use combed.');
     for (const [name, o] of Object.entries(p.hair?.locks ?? {})) if (o) for (const w of lockProblems(name, o)) out.push(where + w);
     const colours = (o, path) => { for (const [k, v] of Object.entries(o ?? {})) { if (plain(v)) colours(v, path + k + '.'); else if (typeof v === 'string' && (v.startsWith('#') || colourKeys.has(k)) && !/^#[0-9a-f]{6}$/i.test(v)) out.push(`${where}${path}${k} is "${v}". Write colours as #rrggbb.`); } };
     colours({ ...p, looks: undefined }, '');
   };
   inspect(pack ?? {}, '');
   for (const [id, look] of Object.entries(pack?.looks ?? {})) { const { name, label, tint, ...change } = look; inspect(change, `looks.${id}.`); if (!name) out.push(`looks.${id}.name is missing.`); }
-  if (!pack?.hair?.locks) out.push('hair.locks is empty: the character would be bald.');
+  if (pack?.hair?.finish !== 'v15' && !pack?.hair?.locks) out.push('hair.locks is empty: the character would be bald.');
   return out;
 }

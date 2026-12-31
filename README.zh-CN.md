@@ -63,7 +63,7 @@ npm run skills -- --link "$HOME/.claude/skills" muzimo muzimo-hair muzimo-clothi
 
 ![示例角色的总图](docs/sheet.jpg)
 
-上面是木子的多角度和表情实拍。示例形象包沿用木子的[卷发控制曲线](characters/muzi/locks.mjs)，两套造型共用[翻领和包边](characters/muzi/tailoring.mjs)。给自己的角色准备定妆图后，审看页会把参考放在模型旁边。
+上面是木子的多角度和表情实拍。示例形象包使用木子的 [V15 头发系统](references/hair.md)，包括细发丝、方向高光、发根遮挡和发束惯性，两套造型共用[翻领和包边](characters/muzi/tailoring.mjs)。给自己的角色准备定妆图后，审看页会把参考放在模型旁边。
 
 想自己动手也行，形象包就是一个文件，大部分是数字和颜色：
 

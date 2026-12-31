@@ -1,6 +1,5 @@
 // Muzi · dark waves, round frames and the studio overshirt.
 // The hair guides use head-local coordinates. Garments share the studio rig.
-import { locks } from './locks.mjs';
 import { collar, cardigan } from './tailoring.mjs';
 
 const navy = '#414152', piping = '#353443', wine = '#882f34';
@@ -61,10 +60,7 @@ export default {
   ears: { style: 'human' },
   glasses: { color: '#695b54', x: 63.75, y: 109.8, r: 44.8, tall: 0.961, wire: 1.92, metal: 0.71 },
   hair: {
-    finish: 'combed', color: '#3c2929', shadow: '#211819', gloss: 0.67,
-    loose: 0.33, strands: 0.84, crease: 0.87, seed: 341961, cap: 8, top: 335,
-    hairline: [[0, 246], [12, 251], [26, 240], [35, 210], [58, 167], [82, 137], [106, 106], [142, 57], [180, 48]],
-    locks,
+    finish: 'v15', color: '#473135',
   },
   outfit: {
     top: { color: navy, trim: navy, collar: 'none', length: 1, weave: 'twill', puffy: 0.32 },

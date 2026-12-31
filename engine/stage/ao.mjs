@@ -165,6 +165,7 @@ export function shadeFigure(renderer, root) {
   root.traverse((o) => { if (borrowed.has(o)) strands.push(o); });
   const given = new Map(strands.map((o) => [o.parent, null]));
   for (const { o, n, at } of result.parts) {
+    if (o.material.userData.bakedGroom) continue;
     const kept = given.has(o) ? new Float32Array(n) : null;
     if (kept) given.set(o, kept);
     const colour = o.geometry.attributes.color, { skin, hair, shade = 1 } = o.material.userData, own = alone.get(o);

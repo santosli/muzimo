@@ -7,6 +7,8 @@ description: Fit or revise a Muzimo character’s hairstyle, bangs, hairline, st
 
 从本文件的真实位置向上两级找到 Muzimo 根目录。若通过链接安装，先解析链接。以下命令在含 `package.json`、`engine/` 和 `characters/` 的根目录执行。指定已有角色的 ID，沿用用户认可的参考，不需要重新出定妆图。
 
+**先识别 V15。** 木子两套造型共用 `finish: 'v15'`。保留整套发束、碎发、切线、发根遮挡和惯性。改色只动 `color`。若已关联本地 V15，改形状从上游生成器开始，按[同步步骤](../../references/hair.md)核对光照和动作。普通用户直接用仓库内置版。下方第 3、4 步只适用于自由发束。
+
 1. 找到 `characters/<id>/character.mjs` 的 `hair` 和目标 `looks`。记录原有种子、分缝、脸宽、眼镜和最显眼的轮廓。只看问题时先展示观察与建议，保留形象包。改发型时仅动已指定的层。
 2. 读 [发型和引导线](../../references/hair.md) 和 [五关中的头发检查](../../references/gates.md)。先执行 `npm run sheet -- <id> --view hair`。另存要比较的旧图，同名审看图下次会更新。第 6 格可看隐藏头发后的脸和耳根。
 3. 先判断大轮廓，再选发束。可从 9 种预设和 4 种刘海开始。贴近参考时用 `tracer` 和 `at` 画发根、中段转折、脱离头皮的位置和发梢。沿发束独立控制宽度、厚度和扭转。让少数细缕打破外轮廓，内层用 `fine: true`。直接替换某套的 `hair.locks` 会替换整组，保留未改的分组。

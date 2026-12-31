@@ -117,7 +117,7 @@ npm run portrait -- <id>
 |---|---|---|
 | 体型 | `head`、`outfit` 的大类和主色、`hair` 选一个发型并定色 | `npm run sheet -- <id> --view shape` |
 | 脸 | `skin` `eyes` `brows` `mouth` `glasses` | `npm run sheet -- <id> --view face`，再用 `--zoom 左,上,宽,高` 把五官放大并排看 |
-| 头发 | `hair.locks` | `npm run sheet -- <id> --view hair` |
+| 头发 | 木子用 `hair.finish: v15`，其他发型按参考设计 `hair.locks` | `npm run sheet -- <id> --view hair` |
 | 衣服 | `outfit` 细节、`parts(k)` | `npm run sheet -- <id> --view outfit` |
 | 动作 | 只看有没有穿帮 | `npm run sheet -- <id> --view motion` |
 

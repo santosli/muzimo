@@ -1,7 +1,8 @@
 // A headless browser that never goes online and never takes the screen.
 import { chromium } from 'playwright-core';
 import { build } from 'esbuild';
-import { existsSync, readdirSync } from 'node:fs';
+import { localGroom } from './groom-source.mjs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -32,7 +33,12 @@ export async function launch() {
 // `pack:character` is whichever character is being built.
 export const packPlugin = (id) => ({
   name: 'character',
-  setup(b) {
+  async setup(b) {
+    const pack = (await import(pathToFileURL(path.join(folder(id), 'character.mjs')).href)).default;
+    const v15 = [pack, ...Object.values(pack.looks ?? {})].some(p => p.hair?.finish === 'v15');
+    if (v15) localGroom(b);
+    const light = path.join(root, 'characters/muzi/hair-light.bin');
+    b.initialOptions.define = { ...b.initialOptions.define, MUZIMO_GROOM: JSON.stringify(v15 ? readFileSync(light).toString('base64') : '') };
     b.onResolve({ filter: /^pack:character$/ }, () => ({ path: path.join(folder(id), 'character.mjs') }));
   },
 });

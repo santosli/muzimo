@@ -21,7 +21,7 @@ function channels(model) {
     rows.push({ id: node.name + '.' + key, read: current, defaults: current(), kind, multiplier });
   };
   model.root.traverse((o) => {
-    if (o.isBone || o.name === 'Spectacles' || o.name.startsWith('Sleeve_Roll_') || model.hair.locks.has(o)) {
+    if (o.isBone || o.name === 'Spectacles' || o.name.startsWith('Sleeve_Roll_') || model.hair.locks.has(o) || (model.hair.v15 && ['Fringe', 'Crown_Curl'].includes(o.name))) {
       add(o, 'position', T.VectorKeyframeTrack, scale);
       add(o, 'quaternion', T.QuaternionKeyframeTrack);
     }
@@ -283,6 +283,7 @@ export async function exportModel(studio, { look, view = {}, take = null, name =
     const from = source.get(o.name)?.geometry.attributes.color, to = o.geometry.attributes.color;
     if (from && to && from.array.length === to.array.length) to.array.set(from.array);
     o.geometry.deleteAttribute('flow');
+    o.geometry.deleteAttribute('windowOcclusion');
   }
   settleStrands(meshes);
   installRig(model, null);

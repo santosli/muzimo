@@ -6,6 +6,7 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
+    "hair:sync": "node tools/groom-source.mjs",
     "skills": "node tools/skills.mjs",
     "new": "node tools/new.mjs",
     "portrait": "node tools/portrait.mjs",

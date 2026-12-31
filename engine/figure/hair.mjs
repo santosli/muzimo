@@ -24,7 +24,14 @@ function setFlow(mesh, nu, nv, tint) {
   g.setAttribute('color', new T.BufferAttribute(rgba, 4));
 }
 
+import { muziHair } from './v15.mjs';
 export function makeHair(head, spec, headSpec = {}) {
+  if (spec.finish === 'v15') {
+    const shell = hairShell({ width: headSpec.width, top: 335 });
+    let extra;
+    const kit = () => extra ??= makeHair(new T.Group(), { color: spec.color, finish: 'combed', locks: {} }, headSpec);
+    return muziHair(head, spec, shell, { lock: (...a) => kit().lock(...a), fur: (...a) => kit().fur(...a) });
+  }
   const group = joint(head, 'Hair');
   const shell = hairShell({ width: headSpec.width, volume: spec.volume, top: spec.top });
   const base = linear(spec.color), tip = linear(spec.tip ?? spec.color), low = linear(spec.shadow ?? spec.color), middle = spec.middle && linear(spec.middle);
