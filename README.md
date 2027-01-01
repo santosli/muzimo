@@ -16,13 +16,13 @@ npm run doctor
 npm run build -- muzi
 ```
 
-Open **`dist/muzi/studio.html`**. The interface is in Chinese. Select **导入音频** to load audio, **录音** to record, **编排** to edit the performance and **保存项目** to save an editable take. The example is **Muzi (木子)**. Try the studio overshirt and the red café cardigan under **换装**. Both use the same [V15 groom](references/hair.md) with swept strands, directional highlights, baked root shading and moving locks and [tailoring tools](characters/muzi/tailoring.mjs). The example needs no image service. Use `MUZIMO_CHROME` for a nonstandard browser path.
+Open **`dist/muzi/studio.html`**. The interface is in Chinese. Select **导入音频** to load audio, **录音** to record, **编排** to edit the performance and **保存项目** to save an editable take. The example is **Muzi (木子)**. Muzi opens in a black rider jacket. Try the studio overshirt and the red café cardigan under **换装**. All three use the same [V15 groom](references/hair.md) with swept strands, directional highlights, baked root shading and moving locks and [tailoring tools](characters/muzi/tailoring.mjs). The [rider jacket](characters/muzi/rider.mjs) shows how to build zips, a stand collar, arm bands and laced boots. The example needs no image service. Use `MUZIMO_CHROME` for a nonstandard browser path.
 
 The studio uses the timing and dynamics of speech for lip motion, gestures and camera cuts. Adding Chinese captions enables phrase-based cues. You can also change outfits, pose limbs, set a background and export PNG, audio, GLB or video. Video encoding requires a supported browser with WebCodecs.
 
 With no character ID, `npm run build`, `npm run sheet` and `npm run check` use Muzi. Pass your own ID to work on another pack.
 
-![Muzi wearing the café cardigan in the wardrobe panel](docs/wardrobe.jpg)
+![Muzi in the rider jacket with the three outfits in the wardrobe panel](docs/wardrobe.jpg)
 
 ## Give your agent one task
 

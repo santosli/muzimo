@@ -1,6 +1,7 @@
 // Muzi · dark waves, round frames and the studio overshirt.
 // The hair guides use head-local coordinates. Garments share the studio rig.
 import { collar, cardigan } from './tailoring.mjs';
+import { rider } from './rider.mjs';
 
 const navy = '#414152', piping = '#353443', wine = '#882f34';
 
@@ -52,7 +53,7 @@ export default {
   skin: { finish: 'fine', color: '#ffd3b7', blush: '#f59472', blushAmount: 0.46, bright: 0.12, depth: 0.48 },
   eyes: {
     x: 64.86, y: 112, width: 33.43, up: 27.36, down: 22.04, tilt: -1.72, round: 0.23,
-    iris: { dx: 2, rx: 22, ry: 25.5, top: '#261528', bottom: '#9b449c', pupil: '#211523', rim: '#422442', glow: 0.43, spark: 0.16 },
+    iris: { dx: 2, rx: 22, ry: 25.5, top: '#45091a', bottom: '#e81f36', pupil: '#1f0c12', rim: '#4d121d', glow: 0.5, spark: 0.16 },
     lash: { color: '#261c22', weight: 0.88, wing: 0.58, lower: 0.19 },
   },
   brows: { finish: 'combed', color: '#413032', y: 1, weight: 1.46, length: 1.07, tilt: 0 },
@@ -70,11 +71,21 @@ export default {
   },
   // Both shirts have custom collars constructed in parts().
   has: ['watch', 'collar'],
-  parts: watch,
   looks: {
-    host: { name: '演播室', label: '演播室', tint: navy, parts: overshirt },
+    // The first look is the one Muzi opens in. Saved takes find theirs by ID.
+    midnight: {
+      name: '夜行', label: '夜行', tint: '#25252a', parts: rider,
+      glasses: { color: '#b08f5e', metal: 0.8 },
+      outfit: {
+        top: { color: '#25252a', trim: '#1d1d21', weave: 'leather', trimWeave: 'leather', length: 0, puffy: 0.3 },
+        sleeve: { color: '#25252a', cuff: '#1d1d21', weave: 'leather', wide: 1.8 },
+        bottom: { color: '#37363b', weave: 'twill' },
+        shoes: { type: 'boot', color: '#26262a', weave: 'leather', sole: '#17171a', accent: '#3a3a40' },
+      },
+    },
+    host: { name: '演播室', label: '演播室', tint: navy, parts: (k) => { watch(k); overshirt(k); } },
     cosy: {
-      name: '咖啡馆', parts: cardigan, label: '咖啡馆', tint: wine,
+      name: '咖啡馆', parts: (k) => { watch(k); cardigan(k); }, label: '咖啡馆', tint: wine,
       outfit: {
         top: { color: wine, trim: wine, collar: 'none', length: 1, weave: 'marled', puffy: 0.5 },
         sleeve: { cuff: '#6e252d', weave: 'cable', wide: 2.6 },

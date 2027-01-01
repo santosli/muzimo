@@ -8,7 +8,7 @@ import { looksOf, problems } from '../engine/figure/pack.mjs';
 import { hairdos } from '../engine/figure/hairdos.mjs';
 import muzi from '../characters/muzi/character.mjs';
 
-test('both Muzi looks share the fitted groom and can switch back to recipe hair', () => {
+test('every Muzi look shares the fitted groom and can switch back to recipe hair', () => {
   for (const { pack } of Object.values(looksOf(muzi))) assert.equal(pack.hair.finish, 'v15');
   const pack = { ...muzi, looks: { short: { name: 'Short', hair: hairdos.bob } } };
   assert.notEqual(looksOf(pack).short.pack.hair.finish, 'v15');

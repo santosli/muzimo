@@ -56,7 +56,11 @@ test('numbers far outside their range and named colours are refused', () => {
 test('an empty pack gives sentences instead of crashing', () => assert.ok(problems({}).length >= 3 && problems(undefined).length >= 3));
 test('a look changes only what it mentions', () => {
   const looks = looksOf(muzi);
-  assert.deepEqual(Object.keys(looks), ['host', 'cosy']);
+  // The first look is the default. Takes saved before it existed keep host and cosy.
+  assert.deepEqual(Object.keys(looks), ['midnight', 'host', 'cosy']);
+  assert.equal(looks.midnight.pack.outfit.top.weave, 'leather');
+  assert.equal(looks.host.pack.glasses.color, muzi.glasses.color);
+  assert.deepEqual(looks.midnight.pack.hair, looks.host.pack.hair);
   assert.equal(looks.cosy.pack.outfit.bottom.weave, 'corduroy');
   assert.equal(looks.host.pack.outfit.bottom.weave, 'twill');
   assert.equal(looks.cosy.pack.eyes.width, muzi.eyes.width);

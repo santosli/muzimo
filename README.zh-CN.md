@@ -14,7 +14,7 @@
 - **导出**：MP4 视频、PNG 图片、带骨架和动画的 GLB 模型，以及能再次打开的项目文件。
 - **一个文件**：约 1.4 MB 的网页，不联网，不用装东西，可以直接发给别人。
 
-示例角色是**木子**。打开「换装」可以在演播室的深色衬衫和咖啡馆的红色开衫之间切换。试用示例无需调用 AI。
+示例角色是**木子**。默认穿黑色骑士夹克，打开「换装」可以换成演播室的深色衬衫或咖啡馆的红色开衫。试用示例无需调用 AI。
 
 ## 装起来
 
@@ -30,7 +30,7 @@ npm run build -- muzi
 
 不带角色 ID 时，`npm run build`、`npm run sheet` 和 `npm run check` 默认使用木子。制作其他角色时传入自己的 ID。
 
-![木子换装后的咖啡馆造型](docs/wardrobe.jpg)
+![木子的三套衣服](docs/wardrobe.jpg)
 
 ## 做自己的角色
 
@@ -63,7 +63,7 @@ npm run skills -- --link "$HOME/.claude/skills" muzimo muzimo-hair muzimo-clothi
 
 ![示例角色的总图](docs/sheet.jpg)
 
-上面是木子的多角度和表情实拍。示例形象包使用木子的 [V15 头发系统](references/hair.md)，包括细发丝、方向高光、发根遮挡和发束惯性，两套造型共用[翻领和包边](characters/muzi/tailoring.mjs)。给自己的角色准备定妆图后，审看页会把参考放在模型旁边。
+上面是木子的多角度和表情实拍。示例形象包使用木子的 [V15 头发系统](references/hair.md)，包括细发丝、方向高光、发根遮挡和发束惯性，另有[翻领和包边](characters/muzi/tailoring.mjs)，以及[骑士夹克](characters/muzi/rider.mjs)的拉链、立领、袖箍和系带短靴，可以照着做自己的衣服。给自己的角色准备定妆图后，审看页会把参考放在模型旁边。
 
 想自己动手也行，形象包就是一个文件，大部分是数字和颜色：
 
