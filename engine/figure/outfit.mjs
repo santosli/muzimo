@@ -138,16 +138,19 @@ export function makeSleeve(arm, elbow, roll, s, o) {
   const puff = v0.type === 'puff', wide = v0.wide ?? 0;
   const upper = profile(puff
     ? [[-101, 28.4, 29.4], [-92, 28.4, 29.4], [-78, 29, 30], [-62, 34, 36], [-40, 45, 47], [-12, 50, 53], [10, 46, 50], [26, 36, 41], [37, 21, 25], [43, 8, 9], [45, 0.2, 0.2]]
-    : [[-104, 28.4 + wide, 29.4 + wide], [-78, 28.6 + wide, 29.6 + wide], [-45, 30 + wide, 33 + wide], [-10, 32.5, 38], [8, 33, 38.5], [24, 28, 33], [36, 18.5, 22], [42, 9, 11], [45, 0.2, 0.2]]);
+    : [[-104, 28.4 + wide, 29.4 + wide], [-78, 28.6 + wide, 29.6 + wide], [-45, 30 + wide, 33 + wide], [-10, 32.5, 38], [6, 32.5, 38], [18, 28, 33], [27, 19, 23], [32, 9.5, 11.5], [34, 0.2, 0.2]]);
+  const crown = puff ? 45 : 34;
   const end = v0.type === 'short' ? -46 : -103;
   const topPoint = (a, y, lift = 0) => {
     const x = sin(a), z = cos(a);
     const pleat = puff ? 1.7 * sin(a * 9) * bell(y + 20, 40) : 0.9 * bell(y + 66 - 9 * s * x + z * 6, 9) - 0.5 * bell(y + 50, 9);
     const cap = !puff && v0.type !== 'short' && y < -99 ? 1 - 0.12 * ramp(y, -96, -103) : 1;
     const k = 1 + 0.03 * (puff ? sin(a * 9) : 0);
-    return [(upper(y) + pleat + lift) * x * cap, y, (upper(y, 2) + pleat + lift) * z * cap, [k, k, k], a, y * 0.02];
+    // On the side of the neck the cap stays low, out of the way of a collar.
+    const neck = puff ? 1 : 1 - 0.5 * ramp(-s * x, 0.05, 0.8) * ramp(y, -50, 10);
+    return [(upper(y) + pleat + lift) * x * cap * neck, y, (upper(y, 2) + pleat + lift) * z * cap, [k, k, k], a, y * 0.02];
   };
-  const top = coat(arm, 'Sleeve_' + side, m, 48, 44, (u, v) => topPoint(TAU * (u - 0.5), mix(end, 45, 0.5 - 0.5 * cos(PI * v))), { wrap: true });
+  const top = coat(arm, 'Sleeve_' + side, m, 48, 44, (u, v) => topPoint(TAU * (u - 0.5), mix(end, crown, 0.5 - 0.5 * cos(PI * v))), { wrap: true });
   // Bands run on from the shoulder over the elbow to the cuff.
   const band = v0.stripe && cloth('Sleeve_Stripe', v0.stripe, { weave: v0.weave }), w = o.top.stripeWidth;
   const bands = (from, to, offset, make) => {
@@ -158,7 +161,7 @@ export function makeSleeve(arm, elbow, roll, s, o) {
   };
   const flex = (item) => morphs(item, [
     (x, y, z) => { const e = ramp(y, -98, -81) * ramp(y, -46, -74) * ramp(z, -18, 29); return [x * (1 + 0.03 * e), y + e * 3, z - 2.2 * e]; },
-    (x, y, z) => { const e = ramp(y, 8, 41); return [x * (1 + 0.058 * e), y - 4.2 * e, z * (1 + 0.044 * e)]; },
+    (x, y, z) => { const e = ramp(y, 8, 41); const q = puff ? 0 : ramp(-s * x, -14, 20) * ramp(y, -60, 0); return [x * (1 + 0.058 * e) + s * 3 * q, y - 4.2 * e, z * (1 + 0.044 * e) - 22 * q * ramp(z, 2, 30)]; },
   ], ['elbowFold', 'capEase']);
   flex(top);
   panels.push(top);

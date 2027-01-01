@@ -77,11 +77,10 @@ export function rider(k) {
   for (const s of [-1, 1]) laces(k, s);
 }
 
-// Crossed laces and a ridged welt turn the plain boot into a lug boot. The
-// shoe is turned out a little under the ankle, so these are as well.
+// Crossed laces and a ridged welt turn the plain boot into a lug boot. They
+// hang from the shoe, which is already turned out a little.
 function laces(k, s) {
   const side = s > 0 ? 'L' : 'R', foot = k.joint(k.on('foot' + side), 'Boot_Lacing_' + side, 0, 0, 0);
-  foot.rotation.y = s * 0.226;
   const cord = k.solid('#55555d', 0.7), rubber = k.solid('#1b1b1e', 0.85);
   const rows = [[43, 85, 15], [50, 74, 15], [57, 62, 14], [64, 51, 13]];
   rows.forEach(([y, z, w], i) => {

@@ -183,7 +183,7 @@ export function goal(model, s, c, ctx) {
     const pinch = hold(m, 0.68, 0.98, 1.49, 1.8);
     const rot = palm(s, [-s * 0.48, 0.86, 0.01], [s * 0.1, -0.06, -1]);
     const tip = ctx.grip[s];
-    const target = vec(s * (44 + 7 * pull), 46 + 4.6 * pull, 62 + 4.7 * pull);
+    const target = vec(s * (44 + 7 * pull), 46 + 4.6 * pull, 74 + 4.7 * pull);
     const pos = blend(v(s * 115, 412, 117), target.clone().sub(tip.clone().applyQuaternion(rot)), holdPoint);
     return {
       ...at(
@@ -198,18 +198,21 @@ export function goal(model, s, c, ctx) {
     };
   }
   if (id === 'chinRest' && R) {
-    const rot = palm(s, [0.59, 0.76, -0.23], [0.115, -0.18, -1]);
-    const pos = relative(model.head, vec(-9, 25, 108)).sub(vec(0, -56, 8).applyQuaternion(rot));
+    const rot = palm(s, [0.93, 0.28, -0.2], [0.115, -0.18, -1]);
+    const pos = relative(model.head, vec(-9, -25, 112)).sub(vec(0, -56, 8).applyQuaternion(rot));
     return at(pos, rot, { Loose: 0.4, Cradle: 0.65 }, [-0.52, -1, -0.6]);
   }
   if (id === 'folded') {
-    const m = t - (R ? 0.2 : 0);
+    const m = t - (R ? 0.2 : 0),
+      fold = hold(m, 0.06, 1.03, 2.36, 3.4);
+    // Swing round the chest on the way, with the right hand passing outside.
+    const round = 4 * fold * (1 - fold);
     return at(
-      v(-s * (R ? 63 : 56), R ? 459 : 427, R ? 93 : 81),
+      R ? v(-29 - 29 * round, 482, 171 + 20 * round) : v(-16 + 12 * round, 481, 125 + 9 * round),
       palm(s, [-s, 0.21, -0.45], [0, -0.5, -0.83]),
       { Loose: 0.71 },
-      [s * 1.4, -0.84, -0.65],
-      amount * hold(m, 0.06, 1.03, 2.36, 3.4)
+      R ? [-1.46, -1.27, 1.84] : [1.31, -1.02, 1.08],
+      amount * fold
     );
   }
   if (id === 'pocket' && R) {
@@ -225,9 +228,9 @@ export function goal(model, s, c, ctx) {
     const land = hold(t, 0.82, 1.67, 2.35, 3.125),
       tip = hold(t, 1.5, 2, 2.24, 2.66);
     const mouth = relative(model.head, vec(0, 43, 146));
-    const centre = blend(v(-119, 451, 159), mouth.clone().add(vec(-11, -27 + 9 * tip, 27)), land);
+    const centre = blend(v(-119, 451, 159), mouth.clone().add(vec(-11, -29 + 9 * tip, 36)), land);
     const rot = palm(s, [0.25, 0.93, 0.28], [1, -0.1, -0.03]);
-    const wrist = centre.clone().add(vec(-41, -36, -27));
+    const wrist = centre.clone().add(vec(-52, -45, -8));
     ctx.cup = { centre, tip, scale: amount * hold(t, 0.05, 0.48, d - 0.48, d - 0.05) };
     return at(wrist, rot, { Cradle: 0.93, Loose: 0.06 }, [-0.97, -1, -0.2]);
   }

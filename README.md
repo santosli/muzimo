@@ -58,6 +58,18 @@ Edit [the character pack](references/pack.md) under `characters/hero/`. Compare 
 
 ![Muzi in four views, speaking, blinking and waving](docs/sheet.jpg)
 
+### Automatic review
+
+```sh
+npm run review -- hero
+```
+
+![One cell per pose, before and after the fixes](docs/review.jpg)
+
+The review plays every gesture of every look frame by frame and measures the model itself, with no screenshots involved. It reports sleeves cutting into whatever sits at the neck, hands sinking into the head and arms sinking into the body. Each fault comes with its time, its size and a picture with the cut drawn in red. Seams that already overlap while the figure stands still are not counted. The page is written to `dist/<id>/review/index.html`.
+
+The three Muzi looks make 7,872 poses, which take about a minute on one Mac. Measured the same way, the version before had 1,913 faulty poses. After reshaping the sleeves and adjusting four gestures there are none. Hair, skirts, legs, one arm against the other and hand-dragged poses are outside its scope, and likeness still needs your eyes. Use `--look` for one look and `--jobs 1` to keep the computer quiet.
+
 Muzimo targets chibi humanoids. A single view leaves the back and depth open to interpretation. Use [custom parts](references/parts.md) for distinctive props. The hairstyle recipes use Muzimo head coordinates. Garments use authored motion and fitting parameters.
 
 ## Projects and privacy
@@ -76,7 +88,7 @@ Muzimo targets chibi humanoids. A single view leaves the back and depth open to 
 | `skills/` · `references/` | Focused agent instructions and shared modelling guides |
 | `tools/` · `tests/` | Build, comparison sheets, offline inspection and regression tests |
 
-Run `npm test` for unit tests and `npm run check -- muzi` for browser checks. The latter rebuilds the example and replaces its previous check outputs under `dist/muzi/check/`.
+Run `npm test` for unit tests, `npm run review -- muzi` for clipping and `npm run check -- muzi` for browser checks. The latter rebuilds the example and replaces its previous check outputs under `dist/muzi/check/`.
 
 ## License
 

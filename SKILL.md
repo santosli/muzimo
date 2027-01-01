@@ -119,7 +119,7 @@ npm run portrait -- <id>
 | 脸 | `skin` `eyes` `brows` `mouth` `glasses` | `npm run sheet -- <id> --view face`，再用 `--zoom 左,上,宽,高` 把五官放大并排看 |
 | 头发 | 木子用 `hair.finish: v15`，其他发型按参考设计 `hair.locks` | `npm run sheet -- <id> --view hair` |
 | 衣服 | `outfit` 细节、`parts(k)` | `npm run sheet -- <id> --view outfit` |
-| 动作 | 只看有没有穿帮 | `npm run sheet -- <id> --view motion` |
+| 动作 | 只看有没有穿帮 | `npm run review -- <id> --look <look-id>`，再看 `npm run sheet -- <id> --view motion` |
 
 - 图存在 `characters/<id>/sheets/`。有定妆图就和定妆图比，没有就和原图比。
 - `--only 1` 只画第 1 格，画得很大。「体型」和「头发」的前四格会把定妆图、现在的样子、叠轮廓三张并排，最适合一点点贴近。
@@ -141,6 +141,18 @@ npm run check -- <id>
 ```
 
 它会打包出 `dist/<id>/studio.html`，断网打开，逐页检查有没有挤出去，播放、加手势、换装、存项目再打开，再把视频、图片、模型、声音各导出一次。
+
+再跑自动评审，逐帧找穿帮：
+
+```bash
+npm run review -- <id>
+```
+
+- 打开 `dist/<id>/review/index.html`，先看红的那几行，再看画着红线的图。报告写了哪套衣服、哪个手势、第几秒、哪两个部件。
+- 改的是衣服和饰品：袖子收窄，领口的东西做薄或往里收。手势是所有角色共用的，不要为一个角色改。改完重跑，直到没有红色。
+- 它不查头发、裙摆、腿和两只手臂互相碰到，这些照旧看动作图。修不掉的，交付时说明在哪个手势。
+
+两项检查都按下面处理：
 
 - `FAIL` 必须修到没有。
 - `look` 是请你去看一眼：图里本来就遮住一只眼的角色，报「头发挡眼睛」是对的，不用改。

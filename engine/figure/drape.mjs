@@ -34,10 +34,13 @@ export function shirtMotion(root) {
     };
     const rest = (i) => (still[i] ??= back(at(i)));
     const f = (s) => (x, y, z, i) => {
-      const a = ramp(placed[3 * i] * s, 21, 99) * ramp(placed[3 * i + 1], 408, 544);
+      // Near the neck the cloth has to rise as far as the arm does, or the
+      // top of the sleeve comes up through the collar.
+      const high = ramp(placed[3 * i + 1], 515, 545);
+      const a = ramp(placed[3 * i] * s, 21 - 5 * high, 99 - 33 * high) * ramp(placed[3 * i + 1], 408, 544);
       if (a === 0) return rest(i);
       const v = at(i);
-      v.y += 21 * a;
+      v.y += (21 + 5 * high) * a;
       v.x -= 4 * s * a;
       v.z += a * 1.7;
       return back(v);
